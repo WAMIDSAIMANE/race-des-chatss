@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Races de Chats – Beauté & Diversité Féline</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS pour les couleurs et polices */
+        :root {
+            --primary-color: #f8f4e9;
+            --secondary-color: #e8dcca;
+            --accent-color: #d4af37;
+            --text-color: #333333;
+            --light-text: #666666;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Mode sombre */
+        .dark-mode {
+            --primary-color: #2d2d2d;
+            --secondary-color: #3a3a3a;
+            --accent-color: #d4af37;
+            --text-color: #f0f0f0;
+            --light-text: #b0b0b0;
+            --white: #1e1e1e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', serif;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 0.5rem auto;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c19b2c;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Menu de navigation amélioré */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            position: relative;
+            margin-left: 1.5rem;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Menu déroulant pour les langues */
+        .language-selector {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .current-language {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .current-language:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .language-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            overflow: hidden;
+            display: none;
+            z-index: 1001;
+            min-width: 120px;
+        }
+
+        .language-dropdown.active {
+            display: block;
+        }
+
+        .language-option {
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .language-option:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Bouton mode sombre */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark-mode-toggle:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        /* Bannière animée - Carrousel */
+        .banner {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .banner-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-content {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+        }
+
+        .banner-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .banner-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .banner-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .banner-dot.active {
+            background-color: var(--white);
+        }
+
+        /* Section Races */
+        .races-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .race-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .race-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .race-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .race-info {
+            padding: 1.5rem;
+        }
+
+        .race-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section Galerie */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--white);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Section Vidéos */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .video-play {
+            background-color: var(--accent-color);
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section À propos */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Section Contact */
+        .contact-container {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            padding: 3rem 0 1.5rem;
+            transition: var(--transition);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            flex: 1;
+        }
+
+        .footer-links {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--white);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Modal pour les fiches de race */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .race-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .race-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .race-gallery img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .race-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-links {
+                justify-content: flex-start;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0;
+                text-align: center;
+                padding: 0.8rem 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .banner {
+                height: 400px;
+            }
+
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+
+            .race-details {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .banner {
+                height: 300px;
+            }
+            
+            .banner-content {
+                padding: 1rem;
+            }
+            
+            .banner-content h1 {
+                font-size: 1.5rem;
+            }
+            
+            .banner-content p {
+                font-size: 1rem;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-cat logo-icon"></i>
+                <div class="logo-text">Races de Chats</div>
+            </div>
+            
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#races">Races</a></li>
+                    <li><a href="#galerie">Galerie</a></li>
+                    <li><a href="#videos">Vidéos</a></li>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                
+                <!-- Sélecteur de langue -->
+                <div class="language-selector">
+                    <div class="current-language">
+                        <i class="fas fa-globe"></i>
+                        <span>Français</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="language-dropdown">
+                        <div class="language-option" data-lang="fr">
+                            <span>Français</span>
+                        </div>
+                        <div class="language-option" data-lang="en">
+                            <span>English</span>
+                        </div>
+                        <div class="language-option" data-lang="ar">
+                            <span>العربية</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bouton mode sombre -->
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bannière animée - Carrousel -->
+    <section id="accueil" class="banner">
+        <div class="banner-slide active" style="background-image: url('https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+            <div class="banner-content">
+                <h1>Découvrez la beauté féline</h1>
+                <p>Explorez le monde fascinant des différentes races de chats et leurs caractéristiques uniques.</p>
+                <a href="#races" class="btn">Découvrir les races</a>
+            </div>
+        </div>
+        <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+            <div class="banner-content">
+                <h1>Apprenez à connaître chaque race</h1>
+                <p>Découvrez l'origine, le caractère et les besoins spécifiques de chaque race féline.</p>
+                <a href="#races" class="btn">En savoir plus</a>
+            </div>
+        </div>
+        <div class="banner-slide" style="background-image: url('https://images.unsplash.com/photo-1574145115864-7c369c6d9b87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');">
+            <div class="banner-content">
+                <h1>Le monde des chats, en un clic</h1>
+                <p>Notre site rassemble toutes les informations essentielles sur les races de chats.</p>
+                <a href="#apropos" class="btn">À propos de nous</a>
+            </div>
+        </div>
+        
+        <!-- Indicateurs du carrousel -->
+        <div class="banner-dots">
+            <div class="banner-dot active" data-slide="0"></div>
+            <div class="banner-dot" data-slide="1"></div>
+            <div class="banner-dot" data-slide="2"></div>
+        </div>
+    </section>
+
+    <!-- Section Races -->
+    <section id="races" class="section-races">
+        <div class="container">
+            <h2>Les Races de Chats</h2>
+            <div class="races-grid">
+                <!-- Carte 1 -->
+                <div class="race-card" data-race="mainecoon">
+                    <img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Maine Coon" class="race-img">
+                    <div class="race-info">
+                        <h3>Maine Coon</h3>
+                        <p>Le Maine Coon est l'une des plus grandes races de chats domestiques. Il est connu pour son pelage long et sa personnalité douce.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Carte 2 -->
+                <div class="race-card" data-race="siamois">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Siamois" class="race-img">
+                    <div class="race-info">
+                        <h3>Siamois</h3>
+                        <p>Le Siamois est une race élégante et vocalement expressive, reconnaissable à son corps svelte et ses yeux bleus en amande.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Carte 3 -->
+                <div class="race-card" data-race="persan">
+                    <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Persan" class="race-img">
+                    <div class="race-info">
+                        <h3>Persan</h3>
+                        <p>Le Persan est célèbre pour son visage plat et son pelage long et luxueux. C'est un chat calme et doux qui aime le confort.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Carte 4 -->
+                <div class="race-card" data-race="bengal">
+                    <img src="https://images.unsplash.com/photo-1589883661923-6476cb0ae9f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Bengal" class="race-img">
+                    <div class="race-info">
+                        <h3>Bengal</h3>
+                        <p>Le Bengal est une race énergique et athlétique, reconnaissable à son pelage tacheté qui rappelle celui des léopards sauvages.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Carte 5 -->
+                <div class="race-card" data-race="sphynx">
+                    <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Sphynx" class="race-img">
+                    <div class="race-info">
+                        <h3>Sphynx</h3>
+                        <p>Le Sphynx est une race sans poils, connue pour sa peau ridée et son tempérament affectueux et espiègle.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+                
+                <!-- Carte 6 -->
+                <div class="race-card" data-race="ragdoll">
+                    <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Ragdoll" class="race-img">
+                    <div class="race-info">
+                        <h3>Ragdoll</h3>
+                        <p>Le Ragdoll est un chat de grande taille au pelage mi-long, connu pour son tempérament doux et détendu.</p>
+                        <button class="btn btn-race-details">En savoir plus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Galerie -->
+    <section id="galerie" class="section-gallery">
+        <div class="container">
+            <h2>Galerie</h2>
+            <div class="gallery-grid">
+                <!-- Image 1 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Persan" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Persan</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Maine Coon" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Maine Coon</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 3 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Siamois" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Siamois</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 4 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1589883661923-6476cb0ae9f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Bengal" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Bengal</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Sphynx" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Sphynx</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 6 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Ragdoll" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Ragdoll</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 7 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat British Shorthair" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>British Shorthair</h3>
+                    </div>
+                </div>
+                
+                <!-- Image 8 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1574145115864-7c369c6d9b87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Chat Scottish Fold" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3>Scottish Fold</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Vidéos -->
+    <section id="videos" class="section-videos">
+        <div class="container">
+            <h2>Vidéos</h2>
+            <div class="videos-grid">
+                <!-- Vidéo 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/1Ne1hqOXKKI/maxresdefault.jpg" alt="Maine Coon - Tout savoir">
+                        <div class="video-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Maine Coon - Tout savoir sur cette race</h3>
+                        <p>Découvrez tout ce qu'il faut savoir sur le Maine Coon, l'une des plus grandes races de chats.</p>
+                    </div>
+                </div>
+                
+                <!-- Vidéo 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/2qzVx1mWJ7w/maxresdefault.jpg" alt="Siamois - Comportement et soins">
+                        <div class="video-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Siamois - Comportement et soins</h3>
+                        <p>Apprenez à comprendre et à prendre soin d'un chat Siamois, connu pour son caractère expressif.</p>
+                    </div>
+                </div>
+                
+                <!-- Vidéo 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="https://img.youtube.com/vi/3rE8h8tUJ2k/maxresdefault.jpg" alt="Persan - Entretien du pelage">
+                        <div class="video-play">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Persan - Entretien du pelage</h3>
+                        <p>Conseils et astuces pour entretenir le magnifique pelage long d'un chat Persan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="apropos" class="section-about">
+        <div class="container">
+            <h2>À propos</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Notre Mission</h3>
+                    <p>Bienvenue sur "Les Races de Chats – Beauté & Diversité Féline", votre ressource complète pour découvrir et comprendre les différentes races de chats qui peuplent notre monde.</p>
+                    <p>Notre mission est d'informer et de sensibiliser les amoureux des chats sur les caractéristiques, les besoins et les particularités de chaque race. Nous croyons que chaque chat mérite une vie épanouie, adaptée à sa nature et à ses besoins spécifiques.</p>
+                    <p>À travers ce site, nous souhaitons partager notre passion pour ces magnifiques créatures et aider les propriétaires actuels et futurs à mieux comprendre leurs compagnons félins.</p>
+                    <p>Que vous soyez un passionné de longue date ou simplement curieux d'en apprendre davantage sur les chats, nous espérons que vous trouverez ici des informations utiles et inspirantes.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="À propos de nous">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section id="contact" class="section-contact">
+        <div class="container">
+            <h2>Contact</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Restons en contact</h3>
+                    <p>Vous avez des questions sur une race spécifique ? Vous souhaitez partager votre expérience avec nous ? N'hésitez pas à nous contacter !</p>
+                    <p><i class="fas fa-envelope"></i> contact@racesdechats.com</p>
+                    <p><i class="fas fa-phone"></i> +33 1 23 45 67 89</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Avenue des Chats, 75000 Paris</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nom</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fas fa-cat logo-icon"></i>
+                        <div class="logo-text">Races de Chats</div>
+                    </div>
+                    <p>Découvrez la beauté et la diversité des races félines à travers notre site informatif.</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="#accueil">Accueil</a></li>
+                            <li><a href="#races">Races</a></li>
+                            <li><a href="#galerie">Galerie</a></li>
+                            <li><a href="#videos">Vidéos</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Informations</h4>
+                        <ul>
+                            <li><a href="#apropos">À propos</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="#">Mentions légales</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Les Races de Chats – Beauté & Diversité Féline. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal pour les fiches de race -->
+    <div class="modal" id="raceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalRaceName">Nom de la race</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="race-details">
+                    <div>
+                        <h4>Origine</h4>
+                        <p id="modalOrigin">Origine de la race</p>
+                        
+                        <h4>Description physique</h4>
+                        <p id="modalPhysical">Description physique de la race</p>
+                        
+                        <h4>Caractère</h4>
+                        <p id="modalCharacter">Caractère de la race</p>
+                    </div>
+                    <div>
+                        <h4>Couleur et pelage</h4>
+                        <p id="modalCoat">Description du pelage</p>
+                        
+                        <h4>Taille et poids</h4>
+                        <p id="modalSize">Taille et poids moyens</p>
+                        
+                        <h4>Durée de vie</h4>
+                        <p id="modalLifespan">Durée de vie moyenne</p>
+                    </div>
+                </div>
+                
+                <h4>Galerie d'images</h4>
+                <div class="race-gallery" id="modalGallery">
+                    <!-- Les images seront ajoutées dynamiquement -->
+                </div>
+                
+                <h4>Vidéo sur la race</h4>
+                <div class="video-container">
+                    <iframe width="100%" height="400" src="" frameborder="0" allowfullscreen id="modalVideo"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données pour les différentes langues
+        const translations = {
+            fr: {
+                // Navigation
+                "nav.home": "Accueil",
+                "nav.breeds": "Races",
+                "nav.gallery": "Galerie",
+                "nav.videos": "Vidéos",
+                "nav.about": "À propos",
+                "nav.contact": "Contact",
+                
+                // Bannière
+                "banner.title1": "Découvrez la beauté féline",
+                "banner.desc1": "Explorez le monde fascinant des différentes races de chats et leurs caractéristiques uniques.",
+                "banner.btn1": "Découvrir les races",
+                
+                "banner.title2": "Apprenez à connaître chaque race",
+                "banner.desc2": "Découvrez l'origine, le caractère et les besoins spécifiques de chaque race féline.",
+                "banner.btn2": "En savoir plus",
+                
+                "banner.title3": "Le monde des chats, en un clic",
+                "banner.desc3": "Notre site rassemble toutes les informations essentielles sur les races de chats.",
+                "banner.btn3": "À propos de nous",
+                
+                // Sections
+                "section.breeds": "Les Races de Chats",
+                "section.gallery": "Galerie",
+                "section.videos": "Vidéos",
+                "section.about": "À propos",
+                "section.contact": "Contact",
+                
+                // À propos
+                "about.title": "Notre Mission",
+                "about.text1": "Bienvenue sur \"Les Races de Chats – Beauté & Diversité Féline\", votre ressource complète pour découvrir et comprendre les différentes races de chats qui peuplent notre monde.",
+                "about.text2": "Notre mission est d'informer et de sensibiliser les amoureux des chats sur les caractéristiques, les besoins et les particularités de chaque race. Nous croyons que chaque chat mérite une vie épanouie, adaptée à sa nature et à ses besoins spécifiques.",
+                "about.text3": "À travers ce site, nous souhaitons partager notre passion pour ces magnifiques créatures et aider les propriétaires actuels et futurs à mieux comprendre leurs compagnons félins.",
+                "about.text4": "Que vous soyez un passionné de longue date ou simplement curieux d'en apprendre davantage sur les chats, nous espérons que vous trouverez ici des informations utiles et inspirantes.",
+                
+                // Contact
+                "contact.title": "Restons en contact",
+                "contact.desc": "Vous avez des questions sur une race spécifique ? Vous souhaitez partager votre expérience avec nous ? N'hésitez pas à nous contacter !",
+                "contact.name": "Nom",
+                "contact.email": "Email",
+                "contact.message": "Message",
+                "contact.send": "Envoyer",
+                
+                // Boutons
+                "btn.learnMore": "En savoir plus",
+                
+                // Footer
+                "footer.nav": "Navigation",
+                "footer.info": "Informations",
+                "footer.rights": "Tous droits réservés."
+            },
+            en: {
+                // Navigation
+                "nav.home": "Home",
+                "nav.breeds": "Breeds",
+                "nav.gallery": "Gallery",
+                "nav.videos": "Videos",
+                "nav.about": "About",
+                "nav.contact": "Contact",
+                
+                // Bannière
+                "banner.title1": "Discover Feline Beauty",
+                "banner.desc1": "Explore the fascinating world of different cat breeds and their unique characteristics.",
+                "banner.btn1": "Discover Breeds",
+                
+                "banner.title2": "Get to Know Each Breed",
+                "banner.desc2": "Discover the origin, character and specific needs of each feline breed.",
+                "banner.btn2": "Learn More",
+                
+                "banner.title3": "The World of Cats, in One Click",
+                "banner.desc3": "Our site brings together all the essential information about cat breeds.",
+                "banner.btn3": "About Us",
+                
+                // Sections
+                "section.breeds": "Cat Breeds",
+                "section.gallery": "Gallery",
+                "section.videos": "Videos",
+                "section.about": "About",
+                "section.contact": "Contact",
+                
+                // À propos
+                "about.title": "Our Mission",
+                "about.text1": "Welcome to \"Cat Breeds - Beauty & Feline Diversity\", your complete resource to discover and understand the different cat breeds that populate our world.",
+                "about.text2": "Our mission is to inform and educate cat lovers about the characteristics, needs and particularities of each breed. We believe that every cat deserves a fulfilling life, adapted to its nature and specific needs.",
+                "about.text3": "Through this site, we wish to share our passion for these magnificent creatures and help current and future owners better understand their feline companions.",
+                "about.text4": "Whether you are a long-time enthusiast or simply curious to learn more about cats, we hope you will find useful and inspiring information here.",
+                
+                // Contact
+                "contact.title": "Let's Stay in Touch",
+                "contact.desc": "Do you have questions about a specific breed? Would you like to share your experience with us? Feel free to contact us!",
+                "contact.name": "Name",
+                "contact.email": "Email",
+                "contact.message": "Message",
+                "contact.send": "Send",
+                
+                // Boutons
+                "btn.learnMore": "Learn More",
+                
+                // Footer
+                "footer.nav": "Navigation",
+                "footer.info": "Information",
+                "footer.rights": "All rights reserved."
+            },
+            ar: {
+                // Navigation
+                "nav.home": "الرئيسية",
+                "nav.breeds": "السلالات",
+                "nav.gallery": "معرض الصور",
+                "nav.videos": "الفيديوهات",
+                "nav.about": "من نحن",
+                "nav.contact": "اتصل بنا",
+                
+                // Bannière
+                "banner.title1": "اكتشف جمال القطط",
+                "banner.desc1": "استكشف العالم الرائع لسلالات القطط المختلفة وخصائصها الفريدة.",
+                "banner.btn1": "اكتشف السلالات",
+                
+                "banner.title2": "تعرف على كل سلالة",
+                "banner.desc2": "اكتشف أصل وشخصية واحتياجات كل سلالة قطط.",
+                "banner.btn2": "المزيد من المعلومات",
+                
+                "banner.title3": "عالم القطط بنقرة واحدة",
+                "banner.desc3": "يجمع موقعنا جميع المعلومات الأساسية عن سلالات القطط.",
+                "banner.btn3": "من نحن",
+                
+                // Sections
+                "section.breeds": "سلالات القطط",
+                "section.gallery": "معرض الصور",
+                "section.videos": "الفيديوهات",
+                "section.about": "من نحن",
+                "section.contact": "اتصل بنا",
+                
+                // À propos
+                "about.title": "مهمتنا",
+                "about.text1": "مرحبًا بكم في \"سلالات القطط - الجمال والتنوع القططي\"، مصدركم الشامل لاكتشاف وفهم سلالات القطط المختلفة التي تعيش في عالمنا.",
+                "about.text2": "مهمتنا هي إعلام وتوعية محبي القطط حول خصائص واحتياجات وخصوصيات كل سلالة. نحن نؤمن أن كل قط يستحق حياة مُرضية، ملائمة لطبيعته واحتياجاته الخاصة.",
+                "about.text3": "من خلال هذا الموقع، نرغب في مشاركة شغفنا بهذه المخلوقات الرائعة ومساعدة المالكين الحاليين والمستقبليين على فهم رفقائهم القطط بشكل أفضل.",
+                "about.text4": "سواء كنت من عشاق القطط منذ فترة طويلة أو ببساطة فضولي لمعرفة المزيد عن القطط، نأمل أن تجد هنا معلومات مفيدة وملهمة.",
+                
+                // Contact
+                "contact.title": "لنتواصل",
+                "contact.desc": "هل لديك أسئلة حول سلالة معينة؟ هل ترغب في مشاركة تجربتك معنا؟ لا تتردد في الاتصال بنا!",
+                "contact.name": "الاسم",
+                "contact.email": "البريد الإلكتروني",
+                "contact.message": "الرسالة",
+                "contact.send": "إرسال",
+                
+                // Boutons
+                "btn.learnMore": "المزيد من المعلومات",
+                
+                // Footer
+                "footer.nav": "التنقل",
+                "footer.info": "المعلومات",
+                "footer.rights": "جميع الحقوق محفوظة."
+            }
+        };
+
+        // Données pour les races de chats
+        const breedData = {
+            mainecoon: {
+                name: {
+                    fr: "Maine Coon",
+                    en: "Maine Coon",
+                    ar: "مين كون"
+                },
+                origin: {
+                    fr: "États-Unis (Maine)",
+                    en: "United States (Maine)",
+                    ar: "الولايات المتحدة (مين)"
+                },
+                coat: {
+                    fr: "Pelage long et dense, toutes les couleurs acceptées",
+                    en: "Long and dense coat, all colors accepted",
+                    ar: "فراء طويل وكثيف، جميع الألوان مقبولة"
+                },
+                physical: {
+                    fr: "Grande taille, corps musclé, queue longue et touffue, oreilles avec plumets",
+                    en: "Large size, muscular body, long bushy tail, ears with tufts",
+                    ar: "حجم كبير، جسم عضلي، ذيل طويل وكثيف، آذان بها خصلات"
+                },
+                character: {
+                    fr: "Doux, affectueux, intelligent, bon chasseur, s'entend bien avec les enfants et autres animaux",
+                    en: "Gentle, affectionate, intelligent, good hunter, gets along well with children and other animals",
+                    ar: "لطيف، حنون، ذكي، صياد جيد، يتعايش جيدًا مع الأطفال والحيوانات الأخرى"
+                },
+                size: {
+                    fr: "Poids: 5-10 kg (mâles), 4-7 kg (femelles)",
+                    en: "Weight: 5-10 kg (males), 4-7 kg (females)",
+                    ar: "الوزن: 5-10 كجم (ذكور)، 4-7 كجم (إناث)"
+                },
+                lifespan: {
+                    fr: "12-15 ans",
+                    en: "12-15 years",
+                    ar: "12-15 سنة"
+                },
+                video: "https://www.youtube.com/embed/1Ne1hqOXKKI",
+                images: [
+                    "https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                ]
+            },
+            siamois: {
+                name: {
+                    fr: "Siamois",
+                    en: "Siamese",
+                    ar: "سيامي"
+                },
+                origin: {
+                    fr: "Thaïlande (anciennement Siam)",
+                    en: "Thailand (formerly Siam)",
+                    ar: "تايلاند (سيام سابقًا)"
+                },
+                coat: {
+                    fr: "Pelage court, colourpoint (corps clair avec extrémités foncées)",
+                    en: "Short coat, colourpoint (light body with dark extremities)",
+                    ar: "فراء قصير، لون نقطي (جسم فاتح مع نهايات داكنة)"
+                },
+                physical: {
+                    fr: "Corps svelte et élégant, yeux bleus en amande, tête triangulaire",
+                    en: "Sleek and elegant body, blue almond-shaped eyes, triangular head",
+                    ar: "جسم رشيق وأنيق، عيون زرقاء لوزية، رأس مثلثي"
+                },
+                character: {
+                    fr: "Vocal, affectueux, intelligent, actif, aime l'interaction humaine",
+                    en: "Vocal, affectionate, intelligent, active, enjoys human interaction",
+                    ar: "صوتي، حنون، ذكي، نشط، يستمتع بالتفاعل البشري"
+                },
+                size: {
+                    fr: "Poids: 3-5 kg",
+                    en: "Weight: 3-5 kg",
+                    ar: "الوزن: 3-5 كجم"
+                },
+                lifespan: {
+                    fr: "15-20 ans",
+                    en: "15-20 years",
+                    ar: "15-20 سنة"
+                },
+                video: "https://www.youtube.com/embed/2qzVx1mWJ7w",
+                images: [
+                    "https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+                    "https://images.unsplash.com/photo-1574145115864-7c369c6d9b87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                ]
+            }
+            // Les autres races suivraient le même modèle
+        };
+
+        // État de l'application
+        let currentLanguage = 'fr';
+        let isDarkMode = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser le carrousel
+            initCarousel();
+            
+            // Initialiser le menu mobile
+            initMobileMenu();
+            
+            // Initialiser le sélecteur de langue
+            initLanguageSelector();
+            
+            // Initialiser le mode sombre
+            initDarkMode();
+            
+            // Initialiser les modales des races
+            initBreedModals();
+            
+            // Initialiser le formulaire de contact
+            initContactForm();
+        });
+
+        // Fonction pour initialiser le carrousel
+        function initCarousel() {
+            const slides = document.querySelectorAll('.banner-slide');
+            const dots = document.querySelectorAll('.banner-dot');
+            let currentSlide = 0;
+            
+            // Fonction pour changer de slide
+            function showSlide(n) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+            
+            // Événements pour les points du carrousel
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // Défilement automatique
+            setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+        // Fonction pour initialiser le menu mobile
+        function initMobileMenu() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Fermer le menu mobile en cliquant sur un lien
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Fonction pour initialiser le sélecteur de langue
+        function initLanguageSelector() {
+            const languageSelector = document.querySelector('.language-selector');
+            const languageDropdown = document.querySelector('.language-dropdown');
+            const currentLanguageElement = document.querySelector('.current-language span');
+            const languageOptions = document.querySelectorAll('.language-option');
+            
+            // Ouvrir/fermer le menu déroulant
+            languageSelector.addEventListener('click', (e) => {
+                e.stopPropagation();
+                languageDropdown.classList.toggle('active');
+            });
+            
+            // Changer de langue
+            languageOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const lang = option.getAttribute('data-lang');
+                    changeLanguage(lang);
+                    languageDropdown.classList.remove('active');
+                });
+            });
+            
+            // Fermer le menu déroulant en cliquant ailleurs
+            document.addEventListener('click', () => {
+                languageDropdown.classList.remove('active');
+            });
+        }
+
+        // Fonction pour changer de langue
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Mettre à jour le texte du sélecteur de langue
+            const currentLanguageElement = document.querySelector('.current-language span');
+            if (lang === 'fr') currentLanguageElement.textContent = 'Français';
+            else if (lang === 'en') currentLanguageElement.textContent = 'English';
+            else if (lang === 'ar') currentLanguageElement.textContent = 'العربية';
+            
+            // Mettre à jour tous les textes traduisibles
+            updateTexts();
+        }
+
+        // Fonction pour mettre à jour tous les textes
+        function updateTexts() {
+            const elements = document.querySelectorAll('[data-translate]');
+            
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[currentLanguage][key]) {
+                    element.textContent = translations[currentLanguage][key];
+                }
+            });
+            
+            // Mettre à jour les attributs placeholder
+            const placeholders = document.querySelectorAll('[data-translate-placeholder]');
+            placeholders.forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[currentLanguage][key]) {
+                    element.setAttribute('placeholder', translations[currentLanguage][key]);
+                }
+            });
+            
+            // Mettre à jour les titres des sections
+            document.querySelector('h2').textContent = translations[currentLanguage]['section.breeds'];
+            
+            // Mettre à jour les boutons
+            const buttons = document.querySelectorAll('.btn-race-details');
+            buttons.forEach(button => {
+                button.textContent = translations[currentLanguage]['btn.learnMore'];
+            });
+        }
+
+        // Fonction pour initialiser le mode sombre
+        function initDarkMode() {
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const darkModeIcon = darkModeToggle.querySelector('i');
+            
+            // Vérifier la préférence utilisateur
+            if (localStorage.getItem('darkMode') === 'enabled') {
+                enableDarkMode();
+            }
+            
+            darkModeToggle.addEventListener('click', () => {
+                if (isDarkMode) {
+                    disableDarkMode();
+                } else {
+                    enableDarkMode();
+                }
+            });
+            
+            function enableDarkMode() {
+                document.body.classList.add('dark-mode');
+                darkModeIcon.classList.remove('fa-moon');
+                darkModeIcon.classList.add('fa-sun');
+                isDarkMode = true;
+                localStorage.setItem('darkMode', 'enabled');
+            }
+            
+            function disableDarkMode() {
+                document.body.classList.remove('dark-mode');
+                darkModeIcon.classList.remove('fa-sun');
+                darkModeIcon.classList.add('fa-moon');
+                isDarkMode = false;
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Fonction pour initialiser les modales des races
+        function initBreedModals() {
+            const modal = document.getElementById('raceModal');
+            const closeModal = document.querySelector('.close-modal');
+            const breedCards = document.querySelectorAll('.race-card');
+            const modalRaceName = document.getElementById('modalRaceName');
+            const modalOrigin = document.getElementById('modalOrigin');
+            const modalCoat = document.getElementById('modalCoat');
+            const modalPhysical = document.getElementById('modalPhysical');
+            const modalCharacter = document.getElementById('modalCharacter');
+            const modalSize = document.getElementById('modalSize');
+            const modalLifespan = document.getElementById('modalLifespan');
+            const modalGallery = document.getElementById('modalGallery');
+            const modalVideo = document.getElementById('modalVideo');
+            
+            // Ouvrir la modal
+            breedCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('btn-race-details') || e.target.closest('.btn-race-details')) {
+                        const breed = card.getAttribute('data-race');
+                        openBreedModal(breed);
+                    }
+                });
+            });
+            
+            // Fermer la modal
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Fermer la modal en cliquant à l'extérieur
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            function openBreedModal(breed) {
+                const data = breedData[breed];
+                
+                if (data) {
+                    modalRaceName.textContent = data.name[currentLanguage] || data.name['fr'];
+                    modalOrigin.textContent = data.origin[currentLanguage] || data.origin['fr'];
+                    modalCoat.textContent = data.coat[currentLanguage] || data.coat['fr'];
+                    modalPhysical.textContent = data.physical[currentLanguage] || data.physical['fr'];
+                    modalCharacter.textContent = data.character[currentLanguage] || data.character['fr'];
+                    modalSize.textContent = data.size[currentLanguage] || data.size['fr'];
+                    modalLifespan.textContent = data.lifespan[currentLanguage] || data.lifespan['fr'];
+                    modalVideo.src = data.video;
+                    
+                    // Mettre à jour la galerie
+                    modalGallery.innerHTML = '';
+                    data.images.forEach(image => {
+                        const img = document.createElement('img');
+                        img.src = image;
+                        img.alt = data.name[currentLanguage] || data.name['fr'];
+                        modalGallery.appendChild(img);
+                    });
+                    
+                    modal.style.display = 'block';
+                }
+            }
+        }
+
+        // Fonction pour initialiser le formulaire de contact
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Récupérer les données du formulaire
+                const formData = new FormData(contactForm);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const message = formData.get('message');
+                
+                // Ici, vous enverriez normalement les données à un serveur
+                // Pour cet exemple, nous allons simplement afficher une alerte
+                alert(`Merci pour votre message, ${name}! Nous vous répondrons bientôt à ${email}.`);
+                
+                // Réinitialiser le formulaire
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
